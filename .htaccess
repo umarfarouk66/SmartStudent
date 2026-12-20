@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Block direct browser access to sensitive root files
+    RewriteRule ^(\.env|\.git|composer\.|package|phpunit\.xml|artisan|vite\.config\.js) - [F,L]
+
+    # Internally route all non-/public/ requests into the public/ front controller directory
+    RewriteCond %{REQUEST_URI} !/public/ [NC]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
